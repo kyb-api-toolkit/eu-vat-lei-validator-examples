@@ -20,7 +20,7 @@ async function post(path, body) {
   return res.json();
 }
 
-console.log(JSON.stringify(await get("/vat/validate", { number: "DE811869869" }), null, 2).slice(0, 1200));
+console.log(JSON.stringify(await get("/vat/validate", { number: "FR40303265045" }), null, 2).slice(0, 1200));
 console.log(JSON.stringify(await get("/lei/validate", { lei: "HWUPKR0MPOU8FGXBT394" }), null, 2).slice(0, 1200));
 console.log(JSON.stringify(await get("/lei/search", { q: "siemens", limit: "3", country: "DE" }), null, 2).slice(0, 1200));
-console.log(JSON.stringify(await post("/vat/batch", { numbers: ["DE811869869", "FR40303265045"] }), null, 2).slice(0, 1200));
+console.log(JSON.stringify(await post("/vat/batch", { numbers: ["FR40303265045", "IT00743110157"] }), null, 2).slice(0, 1200));

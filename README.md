@@ -32,7 +32,7 @@ Base URL: `https://eu-vat-and-lei-validator.p.rapidapi.com`
 
 | Endpoint | Purpose |
 |---|---|
-| `GET /vat/validate?number=DE811869869` | Validate one VAT number (country prefix required). |
+| `GET /vat/validate?number=FR40303265045` | Validate one VAT number (country prefix required). |
 | `POST /vat/batch` | Up to 20 VAT numbers. Body: `{"numbers": [...]}` |
 | `GET /lei/validate?lei=...` | Validate a 20-character LEI and return entity details. |
 | `GET /lei/search?q=...&limit=...&country=DE` | Search LEI records by name. |
