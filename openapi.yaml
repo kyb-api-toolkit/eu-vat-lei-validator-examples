@@ -1,0 +1,106 @@
+openapi: 3.0.0
+info:
+  title: EU VAT + LEI Validation API
+  version: 1.0.0
+  description: >-
+    Validate EU VAT numbers live against the European Commission VIES registry and
+    validate/search LEI (Legal Entity Identifier) codes against the GLEIF database.
+    Returns validity, company name, address, registration status and dates, with
+    official source attribution and dataLastUpdated in every response.
+servers:
+  - url: https://eu-vat-and-lei-validator.p.rapidapi.com
+externalDocs:
+  description: Subscribe (free plan) and code examples
+  url: https://rapidapi.com/ahmedsaidmorsy206/api/eu-vat-and-lei-validator
+security:
+  - rapidApiKey: []
+    rapidApiHost: []
+paths:
+  /vat/validate:
+    get:
+      operationId: validateVat
+      summary: Validate one EU VAT number (VIES)
+      parameters:
+        - name: number
+          in: query
+          required: true
+          schema: { type: string }
+          description: VAT number with country prefix, e.g. FR40303265045
+      responses:
+        '200': { description: Validation result }
+  /vat/batch:
+    post:
+      operationId: validateVatBatch
+      summary: Validate up to 20 VAT numbers in one call
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                numbers:
+                  type: array
+                  items: { type: string }
+                  maxItems: 20
+      responses:
+        '200': { description: Batch validation results }
+  /lei/validate:
+    get:
+      operationId: validateLei
+      summary: Validate one LEI code (checksum + GLEIF registry)
+      parameters:
+        - name: lei
+          in: query
+          required: true
+          schema: { type: string }
+          description: 20-character LEI, e.g. HWUPKR0MPOU8FGXBT394
+      responses:
+        '200': { description: Validation result with entity details }
+  /lei/search:
+    get:
+      operationId: searchLei
+      summary: Search legal entities by name in the GLEIF database
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string }
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, default: 10, maximum: 20 }
+        - name: country
+          in: query
+          required: false
+          schema: { type: string }
+          description: ISO country filter, e.g. DE or US
+      responses:
+        '200': { description: Matching LEI records }
+  /lei/batch:
+    post:
+      operationId: validateLeiBatch
+      summary: Validate up to 20 LEI codes in one call
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                leis:
+                  type: array
+                  items: { type: string }
+                  maxItems: 20
+      responses:
+        '200': { description: Batch validation results }
+components:
+  securitySchemes:
+    rapidApiKey:
+      type: apiKey
+      in: header
+      name: x-rapidapi-key
+    rapidApiHost:
+      type: apiKey
+      in: header
+      name: x-rapidapi-host
