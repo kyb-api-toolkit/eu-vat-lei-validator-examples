@@ -38,6 +38,10 @@ Base URL: `https://eu-vat-and-lei-validator.p.rapidapi.com`
 | `GET /lei/search?q=...&limit=...&country=DE` | Search LEI records by name. |
 | `POST /lei/batch` | Up to 20 LEI codes. Body: `{"leis": [...]}` |
 
+## Postman
+
+Import [`vat.postman_collection.json`](vat.postman_collection.json) into Postman, set the `RAPIDAPI_KEY` collection variable, and send the requests.
+
 ## Plans
 
 | Plan | Price | Requests / month |

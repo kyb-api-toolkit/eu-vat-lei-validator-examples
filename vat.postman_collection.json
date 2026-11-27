@@ -1,0 +1,168 @@
+{
+  "info": {
+    "name": "EU VAT and LEI Validator",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "RAPIDAPI_KEY",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "VAT validate",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-rapidapi-host",
+            "value": "eu-vat-and-lei-validator.p.rapidapi.com"
+          },
+          {
+            "key": "x-rapidapi-key",
+            "value": "{{RAPIDAPI_KEY}}"
+          }
+        ],
+        "url": {
+          "raw": "https://eu-vat-and-lei-validator.p.rapidapi.com/vat/validate?number=FR40303265045",
+          "protocol": "https",
+          "host": [
+            "eu-vat-and-lei-validator",
+            "p",
+            "rapidapi",
+            "com"
+          ],
+          "path": [
+            "vat",
+            "validate"
+          ],
+          "query": [
+            {
+              "key": "number",
+              "value": "FR40303265045"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "LEI validate",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-rapidapi-host",
+            "value": "eu-vat-and-lei-validator.p.rapidapi.com"
+          },
+          {
+            "key": "x-rapidapi-key",
+            "value": "{{RAPIDAPI_KEY}}"
+          }
+        ],
+        "url": {
+          "raw": "https://eu-vat-and-lei-validator.p.rapidapi.com/lei/validate?lei=HWUPKR0MPOU8FGXBT394",
+          "protocol": "https",
+          "host": [
+            "eu-vat-and-lei-validator",
+            "p",
+            "rapidapi",
+            "com"
+          ],
+          "path": [
+            "lei",
+            "validate"
+          ],
+          "query": [
+            {
+              "key": "lei",
+              "value": "HWUPKR0MPOU8FGXBT394"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "LEI search",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-rapidapi-host",
+            "value": "eu-vat-and-lei-validator.p.rapidapi.com"
+          },
+          {
+            "key": "x-rapidapi-key",
+            "value": "{{RAPIDAPI_KEY}}"
+          }
+        ],
+        "url": {
+          "raw": "https://eu-vat-and-lei-validator.p.rapidapi.com/lei/search?q=siemens&limit=3&country=DE",
+          "protocol": "https",
+          "host": [
+            "eu-vat-and-lei-validator",
+            "p",
+            "rapidapi",
+            "com"
+          ],
+          "path": [
+            "lei",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "siemens"
+            },
+            {
+              "key": "limit",
+              "value": "3"
+            },
+            {
+              "key": "country",
+              "value": "DE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "VAT batch",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-rapidapi-host",
+            "value": "eu-vat-and-lei-validator.p.rapidapi.com"
+          },
+          {
+            "key": "x-rapidapi-key",
+            "value": "{{RAPIDAPI_KEY}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://eu-vat-and-lei-validator.p.rapidapi.com/vat/batch",
+          "protocol": "https",
+          "host": [
+            "eu-vat-and-lei-validator",
+            "p",
+            "rapidapi",
+            "com"
+          ],
+          "path": [
+            "vat",
+            "batch"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numbers\": [\n    \"FR40303265045\",\n    \"IT00743110157\"\n  ]\n}"
+        }
+      }
+    }
+  ]
+}
