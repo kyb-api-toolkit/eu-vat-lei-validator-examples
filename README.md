@@ -1,5 +1,11 @@
 # EU VAT & LEI Validator: code examples
 
+> **Two ways to get the data**
+> - **Use it in code or automations:** run the Apify Actors from [kyb-api-toolkit on Apify](https://apify.com/kyb-api-toolkit). You pay per result.
+> - **Just want the file:** the UK new-company list is a ready CSV/Excel download, $19: [buy it](https://excel1min.gumroad.com/l/wqnkdd). A free 50-company sample is [here](https://excel1min.gumroad.com/l/koxpxe) (Gumroad asks for an email).
+>
+> Pick the Actor if you need fresh or repeated runs. Pick the file if you want it once, right now.
+
 Validate EU VAT numbers live against the European Commission VIES registry, and validate or search LEI codes via GLEIF.
 
 **Subscribe on RapidAPI (free plan: 100 requests/month): https://rapidapi.com/ahmedsaidmorsy206/api/eu-vat-and-lei-validator**
